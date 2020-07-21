@@ -25,39 +25,39 @@ from keras.layers import LSTM
 from keras.layers import Embedding
 
 
-# generate a sequence from a language model
+-generate a sequence from a language model
 def generate_seq(model, tokenizer, max_length, seed_text, n_words):
 	in_text = seed_text
-	# generate a fixed number of words
+	-generate a fixed number of words
 	for _ in range(n_words):
-		# encode the text as integer
+		- encode the text as integer
 		encoded = tokenizer.texts_to_sequences([in_text])[0]
-		# pre-pad sequences to a fixed length
+		- pre-pad sequences to a fixed length
 		encoded = pad_sequences([encoded], maxlen=max_length, padding='pre')
-		# predict probabilities for each word
+		- predict probabilities for each word
 		yhat = model.predict_classes(encoded, verbose=0)
-		# map predicted word index to word
+		-map predicted word index to word
 		out_word = ''
 		for word, index in tokenizer.word_index.items():
 			if index == yhat:
 				out_word = word
 				break
-		# append to input
+		- append to input
 		in_text += ' ' + out_word
 	return in_text
 
-# source text
+- source text
 data = """ A lot of good things are happening\n
 		We are respected again throughout the world \n
 		and that's a great thing \n
 		@realDonaldTrump\n """
-# prepare the tokenizer on the source text
+- prepare the tokenizer on the source text
 tokenizer = Tokenizer()
 tokenizer.fit_on_texts([data])
-# determine the vocabulary size
+- determine the vocabulary size
 vocab_size = len(tokenizer.word_index) + 1
 print('Vocabulary Size: %d' % vocab_size)
-# create line-based sequences
+- create line-based sequences
 sequences = list()
 for line in data.split('\n'):
 	encoded = tokenizer.texts_to_sequences([line])[0]
@@ -65,11 +65,11 @@ for line in data.split('\n'):
 		sequence = encoded[:i+1]
 		sequences.append(sequence)
 print('Total Sequences: %d' % len(sequences))
-# pad input sequences
+- pad input sequences
 max_length = max([len(seq) for seq in sequences])
 sequences = pad_sequences(sequences, maxlen=max_length, padding='pre')
 print('Max Sequence Length: %d' % max_length)
-# split into input and output elements
+- split into input and output elements
 sequences = array(sequences)
 X, y = sequences[:,:-1],sequences[:,-1]
 y = to_categorical(y, num_classes=vocab_size)
@@ -78,14 +78,14 @@ model = load_model('modeltext.h5')
 model.compile(loss='categorical_crossentropy', optimizer='adam', metrics=['accuracy'])
 
 
-# fit network
+- fit network
 model.fit(X, y, epochs=500, verbose=2)
-# evaluate model
+- evaluate model
 print(generate_seq(model, tokenizer, max_length-1, 'A', 4))
 print(generate_seq(model, tokenizer, max_length-1, 'and', 4))
 print(generate_seq(model, tokenizer, max_length-1, 'We', 4))
 
-# Output:
+- Output:
 
  - 0s - loss: 0.0259 - accuracy: 1.0000
 Epoch 494/500
@@ -138,7 +138,7 @@ from sklearn.preprocessing import LabelEncoder
 from tensorflow_core.python.keras.wrappers.scikit_learn import KerasClassifier
 
 data = pd.read_csv('C:/Users/Devna Chaturvedi/Desktop/Summer Semester - Python/DeepLearning_Lesson6/DeepLearning_SourceCode5/Sentiment.csv')
-# Keeping only the neccessary columns
+- Keeping only the neccessary columns
 data = data[['text','sentiment']]
 
 data['text'] = data['text'].apply(lambda x: x.lower())
@@ -245,7 +245,7 @@ from sklearn.preprocessing import LabelEncoder
 from tensorflow_core.python.keras.wrappers.scikit_learn import KerasClassifier
 
 data = pd.read_csv('C:/Users/Devna Chaturvedi/Desktop/Summer Semester - Python/DeepLearning_Lesson5/DeepLearning_SourceCode5/spam.csv', encoding = 'latin-1')
-# Keeping only the neccessary columns
+- Keeping only the neccessary columns
 data = data[['v2','v1']]
 
 data['v2'] = data['v2'].apply(lambda x: x.lower())
@@ -301,6 +301,12 @@ print("Best: %f using %s" % (grid_result.best_score_, grid_result.best_params_))
 print(grid_result)
 
 Output:
+
+Epoch 1/1
+ - 18s - loss: 0.1852 - accuracy: 0.9373
+0.072047031810178
+0.9787928462028503
+['loss', 'accuracy']
 
 
 
